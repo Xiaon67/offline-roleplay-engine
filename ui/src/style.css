@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #121316;
+  --bg-sidebar: #16171a;
+  --bg-card: #18191d;
+  --bg-input: #141517;
+  --border-color: #26282d;
+  --border-light: #353840;
+  --accent-color: #ec4899;
+  --accent-hover: #f43f5e;
+  --accent-rgb: 236, 72, 153;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --bubble-user-bg: #1e293b;
+  --bubble-user-border: rgba(59, 130, 246, 0.35);
+  --bubble-bot-bg: #18191d;
+  --bubble-bot-border: rgba(236, 72, 153, 0.3);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main, #121316);
+    color: var(--text-main, #c1c2c5);
+  }
+}
+
+/* Custom scrollbars with theme integration */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-input, #141517);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color, #2c2e33);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color, #ec4899);
+}
+
+/* Theme utility classes */
+.theme-bg-main {
+  background-color: var(--bg-main) !important;
+}
+.theme-bg-sidebar {
+  background-color: var(--bg-sidebar) !important;
+}
+.theme-bg-card {
+  background-color: var(--bg-card) !important;
+}
+.theme-bg-input {
+  background-color: var(--bg-input) !important;
+}
+.theme-border {
+  border-color: var(--border-color) !important;
+}
+.theme-border-light {
+  border-color: var(--border-light) !important;
+}
+.theme-accent-color {
+  color: var(--accent-color) !important;
+}
+.theme-accent-bg {
+  background-color: var(--accent-color) !important;
+}
+.theme-accent-hover:hover {
+  background-color: var(--accent-hover) !important;
+}
+
+/* Typography Family Classes */
+.font-sans-modern {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+}
+.font-serif-literary {
+  font-family: 'Merriweather', Georgia, Cambria, 'Times New Roman', serif !important;
+}
+.font-rounded-warm {
+  font-family: 'Quicksand', 'Nunito', ui-rounded, 'Segoe UI Rounded', -apple-system, sans-serif !important;
+}
+.font-mono-terminal {
+  font-family: 'JetBrains Mono', Consolas, 'Fira Code', 'Courier New', monospace !important;
+}
+.font-dyslexic-legible {
+  font-family: 'Lexend', 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+/* Action text formatting (italicized actions in dialogue) */
+.action-text {
+  color: #a5d8ff;
+  font-style: italic;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #282a30;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #3b3e47;
+}
+
+@keyframes uiFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ui-fade-in {
+  animation: uiFadeIn 150ms ease-out;
+}
+
+/* Rich Character Card HTML & Custom Styling */
+.rich-card-html {
+  word-break: break-word;
+  line-height: 1.75;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+.rich-card-html p {
+  margin-bottom: 1rem;
+}
+.rich-card-html h1,
+.rich-card-html h2,
+.rich-card-html h3,
+.rich-card-html h4 {
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+}
+.rich-card-html h1 {
+  font-size: 1.65rem;
+  border-bottom: 1px solid rgba(236, 72, 153, 0.35);
+  padding-bottom: 0.4rem;
+}
+.rich-card-html h2 {
+  font-size: 1.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.3rem;
+}
+.rich-card-html h3 {
+  font-size: 1.15rem;
+  color: #f472b6;
+}
+.rich-card-html img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  margin: 1.25rem auto;
+  display: block;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.rich-card-html blockquote {
+  border-left: 4px solid #ec4899;
+  padding-left: 1.25rem;
+  margin: 1.25rem 0;
+  color: #cbd5e1;
+  font-style: italic;
+  background: rgba(236, 72, 153, 0.07);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+.rich-card-html ul,
+.rich-card-html ol {
+  padding-left: 1.75rem;
+  margin-bottom: 1rem;
+}
+.rich-card-html ul {
+  list-style-type: disc;
+}
+.rich-card-html ol {
+  list-style-type: decimal;
+}
+.rich-card-html hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 1.5rem 0;
+}
+.rich-card-html table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+}
+.rich-card-html th,
+.rich-card-html td {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+}
+.rich-card-html th {
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 600;
+  color: #f1f5f9;
+}
+.rich-card-html a {
+  color: #ec4899;
+  text-decoration: underline;
+}
+.rich-card-html a:hover {
+  color: #f43f5e;
+}
+.rich-card-html code {
+  font-family: monospace;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f472b6;
+}

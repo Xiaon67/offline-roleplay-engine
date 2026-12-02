@@ -1,0 +1,29 @@
+# Rust / Tauri build artifacts
+target/
+src-tauri/target/
+src-tauri/Cargo.lock.bak
+
+# Frontend dependencies & build outputs
+ui/node_modules/
+ui/dist/
+node_modules/
+dist/
+
+# Local runtime databases, backups, avatars, and logs
+*.db
+*.db-*
+*.corrupt.*
+*.log
+data/backups/
+data/characters/*
+!data/characters/.gitkeep
+
+# Binaries & OS artifacts
+*.exe
+*.dll
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
+.idea/
